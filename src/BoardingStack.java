@@ -3,49 +3,65 @@ public class BoardingStack {
         BoardingRecord record;
         Node next;
 
-        Node(BoardingRecord record, Node next) {
+        Node(BoardingRecord record) {
             this.record = record;
-            this.next = next;
         }
     }
+
     private Node top; // head of the linked list
     private int count; // Stores the number of records in the stack.
 
     public void push(BoardingRecord record) {
-        top = new Node(record, top);
+        if (record == null){
+            return;
+        }
+        Node n = new Node(record);
+        n.next = top;
+        top = n;
         count++;
     }
 
     public BoardingRecord pop() {
+        // Returns null if the stack is empty.
         if (top == null) {
-            return null; // Returns null if the stack is empty.
+            return null;
         }
-        BoardingRecord result = top.record;
-        top = top.next; // Moves the top to the next record
+
+        BoardingRecord out = top.record;
+        // Moves the top to the next record
+        top = top.next;
         count--;
-        return result;
+        return out;
     }
 
     public BoardingRecord peek() {
-        if (top == null) {
+        // Returns top point
+        if (top == null){
             return null;
         }
         return top.record;
     }
+
+    public boolean isEmpty() {
+        return top == null;
+    }
+
     public int size() {
-        return count;     // Returns how many records are in the stack
+        // Returns how many records are in the stack
+        return count;
     }
 
     public void printStack() {
+        //returns if the stack is empty
         if (top == null) {
-            System.out.println("(Stack is empty)");
+            System.out.println("Stack is empty.");
             return;
         }
         // Prints all records from top to bottom.
-        Node current = top;
-        while (current != null) {
-            System.out.println(current.record);
-            current = current.next;
+        Node cur = top;
+        while (cur != null) {
+            System.out.println(cur.record.callRecord());
+            cur = cur.next;
         }
     }
 }
