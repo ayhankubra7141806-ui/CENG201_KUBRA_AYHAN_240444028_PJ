@@ -10,6 +10,7 @@ public class PassengerList {
     }
 
     Node head;
+    // Because we start from head
 
     // Adds a new passenger to the end of the list.
     public void addPassenger(Passenger p) {
@@ -27,12 +28,12 @@ public class PassengerList {
         // Starts from the first node and moves through the list.
         Node cur = head;
         // Continues until the last node is reached.
-        while (cur.next != null) {
+        while (cur.next != null) { // It traverses the list while cur.next != null.
             cur = cur.next;
         }
         // Connects the last node to the new passenger.
         cur.next = n;
-    }
+    
 
     // deletes by id, returns true if something was actually removed
     public boolean removePassenger(int id) {
@@ -74,7 +75,7 @@ public class PassengerList {
         }
         Node cur = head;
         while (cur != null) {
-            cur.data.passengerInfo();
+            cur.data.passengerInfo(); // it calls method that passengerInfo().
             cur = cur.next;
         }
     }
