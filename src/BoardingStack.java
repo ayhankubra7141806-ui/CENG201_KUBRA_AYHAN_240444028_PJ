@@ -2,7 +2,7 @@ public class BoardingStack {
     private static class Node {
         BoardingRecord record;
         Node next;
-
+        // We add constructor inside Node.
         Node(BoardingRecord record) {
             this.record = record;
         }
@@ -18,19 +18,19 @@ public class BoardingStack {
         Node n = new Node(record);
         n.next = top;
         top = n;
-        count++;
+        count++; // if we add something ,count will be increase.
     }
 
     public BoardingRecord pop() {
         // Returns null if the stack is empty.
-        if (top == null) {
+        if (top == null) { 
             return null;
         }
 
         BoardingRecord out = top.record;
         // Moves the top to the next record
         top = top.next;
-        count--;
+        count--;   // if we delete the value from stack ,count will be decrease.
         return out;
     }
 
@@ -42,7 +42,7 @@ public class BoardingStack {
         return top.record;
     }
 
-    public boolean isEmpty() {
+    public boolean isEmpty() { // we controll the stack if it is empty, top will be null
         return top == null;
     }
 
