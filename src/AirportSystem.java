@@ -1,16 +1,17 @@
-public class AirportSystem {
-    // keeping our three custom structures together here
+public class AirportSystem { //It defines reference of three base data structure 
+    // We keep our three custom structures together in here
     PassengerList passengerList;
     BoardingQueue boardingQueue;
     BoardingStack boardingStack;
 
-    public AirportSystem() {
+    public AirportSystem() { 
+        //this part connects them to each other
         passengerList = new PassengerList();
         boardingQueue = new BoardingQueue();
         boardingStack = new BoardingStack();
     }
 
-    // passenger helpers
+    // These are passenger helpers
     public void addPassenger(Passenger passenger) {
         passengerList.addPassenger(passenger);
     }
@@ -32,29 +33,51 @@ public class AirportSystem {
         boardingStack.push(record);
     }
 
-    // takes the next person in line and moves them to the completed stack
+    // It takes the next person in line and moves them to the completed stack
     public BoardingRecord processBoardingRequest() {
         BoardingRequest req = boardingQueue.dequeue();
         if (req == null) return null;
 
-        // Warn if passenger ID is missing from the list
+        // This Warns us if passenger ID is missing from the list
         if (passengerList.findPassenger(req.passengerId) == null) {
             System.out.println("Warning: passenger ID " + req.passengerId + " not found in list.");
         }
-
+        
         BoardingRecord rec = new BoardingRecord(
-                req.passengerId,
+            // We call constructor
+                req.passengerId,    // It passes the passenger and flight info fron the request into the new record.
                 req.flightNumber,
-                System.currentTimeMillis()
+                System.currentTimeMillis() //this gives us current time
         );
         boardingStack.push(rec);
         return rec;
     }
+    // It removes the last completed boarding record from stack and puts the passenger back in queue if they are still in the list
+    
+public BoardingRecord undoLastBoarding() { // I added this for creativity part.
+    // It takes the passenger from the undone boarding record and re-queues them
+    BoardingRecord last = boardingStack.pop();
+    if (last == null) {
+        System.out.println("stack is empty.");
+        return null;
+    }
+
+    Passenger p = passengerList.findPassenger(last.passengerId());
+    if (p != null) {
+        // If we wanna add back as a new request at the end of the queue
+        boardingQueue.enqueue(new BoardingRequest(
+                last.passengerId(),
+                last.flightNumber(),
+                System.currentTimeMillis()
+        ));
+    }
+    return last;
+}
 
     // Sorts passengers by ticket class using bubble sort; good enough for lists of this size
     public void sortPassengersByTicketClass() {
 
-        // Nothing to sort if the list is empty
+        // if the list is empty,there is nothing to sort
         if (passengerList.head == null){
             return;
         }
@@ -76,7 +99,7 @@ public class AirportSystem {
         } while (changed);
     }
 
-    // maps class names to numbers so sorting stays readable
+    // it maps ticket class names to numeric priority values so they can be compared during sorting
     private int classOrder(String ticketClass) {
         if ("Economy".equalsIgnoreCase(ticketClass)) return 1;
         if ("Business".equalsIgnoreCase(ticketClass)) return 2;
