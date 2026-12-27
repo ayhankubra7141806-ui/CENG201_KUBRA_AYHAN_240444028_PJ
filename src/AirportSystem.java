@@ -113,7 +113,7 @@ public BoardingRecord undoLastBoarding() { // I added this for creativity part.
 
     // quick snapshot of everything currently in memory
     public void printSystemState() {
-        System.out.println("--- System State ---");
+        System.out.println(" System State ");
         System.out.println("Passengers:");
         passengerList.printList();
         System.out.println("Queue (" + boardingQueue.size() + "):");
