@@ -3,6 +3,7 @@ public class PassengerList {
     static class Node {
         Passenger data;
         Node next;
+
         // Creates a new node and stores the passenger inside it
         Node(Passenger data) {
             this.data = data;
@@ -14,8 +15,11 @@ public class PassengerList {
 
     // Adds a new passenger to the end of the list.
     public void addPassenger(Passenger p) {
-        if (p == null) return;
-        if (findPassenger(p.passengerId) != null){
+        if (p == null) {
+            return;
+        }
+        if(findPassenger(p.passengerId) !=null)
+        {
             return;
         }
 
@@ -33,11 +37,12 @@ public class PassengerList {
         }
         // Connects the last node to the new passenger.
         cur.next = n;
-    
+    }
+
 
     // deletes by id, returns true if something was actually removed
-    public boolean removePassenger(int id) {
-        if (head == null){
+    public boolean removePassenger ( int id){
+        if (head == null) {
             return false;
         }
 
@@ -59,7 +64,7 @@ public class PassengerList {
         return false;
     }
     // Finds the specified id.
-    public Passenger findPassenger(int id) {
+    public Passenger findPassenger ( int id){
         Node cur = head;
         while (cur != null) {
             if (cur.data.passengerId == id) return cur.data;
@@ -68,7 +73,7 @@ public class PassengerList {
         return null;
     }
     // Prints the information of all passengers.
-    public void printList() {
+    public void printList () {
         if (head == null) {
             System.out.println("Passenger list is empty.");
             return;
